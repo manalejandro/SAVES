@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SAVES · Sistema Anónimo de Voto Electrónico Seguro
 
-## Getting Started
+**SAVES** es una plataforma de votación electrónica anónima y verificable que combina criptografía de clave pública, compromisos criptográficos y blockchain para garantizar:
 
-First, run the development server:
+- ✅ **Anonimato total** del votante — el servidor nunca conoce tu identidad ni tu voto
+- 🔗 **Verificabilidad pública** — cualquier voto puede verificarse sin revelar quién lo emitió
+- 🔒 **Autenticación segura** — compatible con DNIe y certificados FNMT via Web Crypto API
+- ⛓️ **Inmutabilidad** — los votos se registran en una blockchain con árboles de Merkle
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+---
+
+## 📐 Protocolo criptográfico
+
+### 1. Autenticación anónima
+
+```
+Voter → keypair ECDSA P-256 (guardado en IndexedDB, no exportable)
+Voter → voterHash = SHA256(publicKey_spki_hex)
+Voter → GET /api/auth/challenge  →  { challengeId, nonce }
+Voter → signature = ECDSA.sign(nonce, privateKey)
+Voter → POST /api/auth/verify { challengeId, publicKeyBase64, signature }
+Server → verifica firma ECDSA → devuelve sessionToken
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Commitment Scheme (voto ciego)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+r          = 24 random bytes  (blindingFactor)
+commitment = SHA256("commitment:" + pollId + ":" + choiceId + ":" + r)
+nullifier  = SHA256("nullifier:"  + voterHash + ":" + pollId)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+POST /api/votes → blockchain almacena { nullifier, commitment }
+                → devuelve VoteReceipt con verificationData
+```
 
-## Learn More
+### 3. Verificación
 
-To learn more about Next.js, take a look at the following resources:
+```
+GET /verify  →  { pollId, choiceId, blindingFactor }
+  → commitment = SHA256("commitment:" + pollId + ":" + choiceId + ":" + r)
+  → buscar commitment en blockchain  →  { valid, blockIndex, txId }
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🛠 Stack
 
-## Deploy on Vercel
+| Capa | Tecnología |
+|------|-----------|
+| Framework | Next.js 16 App Router |
+| UI | React 19 + Tailwind CSS v4 |
+| Crypto cliente | Web Crypto API (ECDSA P-256) |
+| Crypto servidor | Node.js `crypto` (SHA-256) |
+| Almacenamiento | Blockchain JSON file-based |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Uso
+
+```bash
+git clone https://github.com/manalejandro/saves.git
+cd saves
+npm install
+npm run dev
+```
+
+Abre [http://localhost:3000](http://localhost:3000). Los datos se inicializan automáticamente en `data/`.
+
+---
+
+## 📄 Licencia
+
+MIT © 2026 · [manalejandro](https://github.com/manalejandro)
