@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="glowGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="#050510"/>
+  <circle cx="256" cy="256" r="240" fill="url(#glowGrad)" opacity="0.4"/>
+  <circle cx="256" cy="256" r="238" stroke="url(#shieldGrad)" stroke-width="2" opacity="0.4"/>
+
+  <!-- Shield shape -->
+  <path
+    d="M256 88 L372 134 L372 264 C372 328 320 380 256 408 C192 380 140 328 140 264 L140 134 Z"
+    fill="url(#shieldGrad)"
+    opacity="0.15"
+    filter="url(#glow)"
+  />
+  <path
+    d="M256 88 L372 134 L372 264 C372 328 320 380 256 408 C192 380 140 328 140 264 L140 134 Z"
+    stroke="url(#shieldGrad)"
+    stroke-width="6"
+    stroke-linejoin="round"
+    fill="none"
+    filter="url(#glow)"
+  />
+
+  <!-- Chain links (blockchain symbol) inside shield -->
+  <!-- Link 1 -->
+  <rect x="200" y="218" width="52" height="28" rx="14" fill="none" stroke="url(#shieldGrad)" stroke-width="6"/>
+  <!-- Link 2 -->
+  <rect x="260" y="218" width="52" height="28" rx="14" fill="none" stroke="url(#shieldGrad)" stroke-width="6"/>
+  <!-- Connector -->
+  <rect x="248" y="226" width="16" height="12" rx="0" fill="#050510"/>
+  <line x1="252" y1="228" x2="260" y2="228" stroke="url(#shieldGrad)" stroke-width="3"/>
+  <line x1="252" y1="240" x2="260" y2="240" stroke="url(#shieldGrad)" stroke-width="3"/>
+
+  <!-- Check mark -->
+  <path
+    d="M220 290 L244 316 L292 272"
+    stroke="url(#shieldGrad)"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    fill="none"
+    filter="url(#glow)"
+  />
+
+  <!-- Dot accent top -->
+  <circle cx="256" cy="136" r="6" fill="#06b6d4" opacity="0.8"/>
+</svg>

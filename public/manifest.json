@@ -1,0 +1,63 @@
+{
+  "name": "SAVES · Sistema Anónimo de Voto Electrónico Seguro",
+  "short_name": "SAVES",
+  "description": "Sistema de voto electrónico anónimo, verificable y seguro mediante criptografía de clave pública y blockchain. Compatible con DNIe y certificados FNMT.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050510",
+  "theme_color": "#06b6d4",
+  "lang": "es",
+  "orientation": "portrait-primary",
+  "categories": ["government", "utilities"],
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Panel principal de encuestas"
+    },
+    {
+      "src": "/screenshot-mobile.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Votación en móvil"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Encuestas activas",
+      "url": "/polls",
+      "description": "Ver todas las encuestas activas"
+    },
+    {
+      "name": "Verificar voto",
+      "url": "/verify",
+      "description": "Verificar tu voto en la blockchain"
+    },
+    {
+      "name": "Explorador blockchain",
+      "url": "/blockchain",
+      "description": "Explorar todos los bloques públicamente"
+    }
+  ]
+}

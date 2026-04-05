@@ -1,6 +1,32 @@
 {
   "name": "saves",
-  "version": "0.1.0",
+  "version": "1.0.0",
+  "description": "Sistema Anónimo de Voto Electrónico Seguro — voto anónimo verificable en blockchain con autenticación por certificado digital (DNIe/FNMT)",
+  "author": "manalejandro <https://github.com/manalejandro>",
+  "license": "MIT",
+  "homepage": "https://github.com/manalejandro/saves",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/manalejandro/saves.git"
+  },
+  "bugs": {
+    "url": "https://github.com/manalejandro/saves/issues"
+  },
+  "keywords": [
+    "voto-electronico",
+    "blockchain",
+    "dnie",
+    "criptografia",
+    "anonimato",
+    "democracia-digital",
+    "nextjs",
+    "web-crypto",
+    "ecdsa",
+    "commitment-scheme"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",
