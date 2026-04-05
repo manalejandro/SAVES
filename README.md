@@ -7,6 +7,8 @@
 - 🔒 **Autenticación segura** — compatible con DNIe y certificados FNMT via Web Crypto API
 - ⛓️ **Inmutabilidad** — los votos se registran en una blockchain con árboles de Merkle
 
+![SAVES](picture.png)
+
 ---
 
 ## 📐 Protocolo criptográfico
